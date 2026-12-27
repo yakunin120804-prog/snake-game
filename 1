@@ -1,0 +1,39 @@
+git --version
+git config --global user.name "Ilya Yakunin"
+git config --global user.email "yakunin-ia@users.noreply.github.com"
+git config --global core.autocrlf true
+git config --global --list
+
+mkdir snake-game
+cd snake-game
+git init
+git status
+
+git add .
+git status
+git commit -m "Initial commit: игра 'Змейка' на tkinter"
+git log --oneline
+
+git branch develop
+git checkout -b feature/requirements
+# ... работа над ТЗ и требованиями ...
+git add .
+git commit -m "ТЗ и таблица требований"
+git checkout develop
+git checkout -b feature/design
+git add .
+git commit -m "Архитектура и макет интерфейса"
+git checkout develop
+git merge feature/requirements
+git merge feature/design
+
+git stash
+git stash pop
+
+git remote add origin https://github.com/yakunin-ia/snake-game.git
+git push -u origin main
+git push -u origin develop
+git push --all
+
+git fetch origin
+git pull origin develop
